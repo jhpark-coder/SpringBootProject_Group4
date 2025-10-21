@@ -29,6 +29,7 @@ import com.creatorworks.nexus.product.specification.ProductSpecification;
 import com.creatorworks.nexus.notification.service.NotificationService;
 import com.creatorworks.nexus.notification.dto.FollowNotificationRequest;
 import com.creatorworks.nexus.util.CategoryConverter;
+import com.creatorworks.nexus.util.HtmlToPlainTextConverter;
 
 import lombok.RequiredArgsConstructor;
 
@@ -200,9 +201,9 @@ public class ProductService {
                 .seller(seller)
                 .name(request.getName())
                 .price(request.getPrice())
-                .description(request.getDescription())
                 .workDescription(request.getWorkDescription())
                 .tiptapJson(request.getTiptapJson())
+                .plainTextContent(null)  // 일단 null로 설정, 나중에 업데이트
                 .imageUrl(request.getImageUrl())
                 .primaryCategory(englishPrimaryCategory)
                 .secondaryCategory(englishSecondaryCategory)
@@ -240,9 +241,9 @@ public class ProductService {
 
         product.setName(request.getName());
         product.setPrice(request.getPrice());
-        product.setDescription(request.getDescription());
         product.setImageUrl(request.getImageUrl());
         product.setTiptapJson(request.getTiptapJson());
+        product.setPlainTextContent(null);  // 일단 null로 설정, 나중에 업데이트
         product.setWorkDescription(request.getWorkDescription());
         product.setPrimaryCategory(englishPrimaryCategory);
         product.setSecondaryCategory(englishSecondaryCategory);

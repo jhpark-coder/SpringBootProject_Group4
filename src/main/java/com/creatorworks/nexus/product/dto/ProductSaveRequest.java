@@ -16,7 +16,6 @@ import lombok.ToString;
 public class ProductSaveRequest {
     private String name;
     private String tiptapJson;
-    private String description;
     private Long price;
     private String imageUrl;
     private String primaryCategory;

@@ -42,11 +42,11 @@ public class Product extends BaseEntity implements Serializable {
     private String name;
     private Long price;
     @Column(columnDefinition = "TEXT")
-    private String description;
-    @Column(columnDefinition = "TEXT")
     private String workDescription;
     @Lob
     private String tiptapJson;
+    @Column(columnDefinition = "TEXT")
+    private String plainTextContent;  // 검색용 순수 텍스트 (HTML 태그 제거)
     @Lob
     private String imageUrl;
     private String primaryCategory;
@@ -64,13 +64,13 @@ public class Product extends BaseEntity implements Serializable {
     private List<ProductItemTag> itemTags = new ArrayList<>();
 
     @Builder
-    public Product(Member seller, String name, Long price, String description, String workDescription, String tiptapJson, String imageUrl, String primaryCategory, String secondaryCategory, String backgroundColor, String fontFamily) {
+    public Product(Member seller, String name, Long price, String workDescription, String tiptapJson, String plainTextContent, String imageUrl, String primaryCategory, String secondaryCategory, String backgroundColor, String fontFamily) {
         this.seller = seller;
         this.name = name;
         this.price = price;
-        this.description = description;
         this.workDescription = workDescription;
         this.tiptapJson = tiptapJson;
+        this.plainTextContent = plainTextContent;
         this.imageUrl = imageUrl;
         this.primaryCategory = primaryCategory;
         this.secondaryCategory = secondaryCategory;

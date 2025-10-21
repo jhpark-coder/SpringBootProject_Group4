@@ -706,7 +706,6 @@ function App() {
       payload = {
         name: projectSettings.title,
         tiptapJson: JSON.stringify(jsonContent),
-        description: htmlContent, // HTML 컨텐츠를 description으로 사용
         price: projectSettings.salePrice,
         imageUrl: projectSettings.coverImage,
         primaryCategory: primaryCategory,
@@ -730,7 +729,6 @@ function App() {
       payload = {
         name: projectSettings.title,
         tiptapJson: JSON.stringify(jsonContent),
-        description: htmlContent,
         startBidPrice: projectSettings.startBidPrice,
         buyNowPrice: projectSettings.buyNowPrice,
         auctionEndTime: koreanTime.toISOString(),

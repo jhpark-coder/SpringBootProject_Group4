@@ -26,15 +26,14 @@ public class KeywordRecommendResponse {
         private String name;
         private String sellerName;
         private String imageUrl;
-        private String description;
         private String primaryCategory;
         private String secondaryCategory;
         private List<String> tags;
         private int score;
-        
+
         // 정렬 기준용 추가 필드들
         private long viewCount;          // 조회수
-        private long likeCount;          // 좋아요수  
+        private long likeCount;          // 좋아요수
         private long purchaseCount;      // 구매수 (향후 활성화 예정)
         private double finalScore;       // 가중치 적용 최종 점수
 
@@ -47,8 +46,6 @@ public class KeywordRecommendResponse {
         public void setSellerName(String sellerName) { this.sellerName = sellerName; }
         public String getImageUrl() { return imageUrl; }
         public void setImageUrl(String imageUrl) { this.imageUrl = imageUrl; }
-        public String getDescription() { return description; }
-        public void setDescription(String description) { this.description = description; }
         public String getPrimaryCategory() { return primaryCategory; }
         public void setPrimaryCategory(String primaryCategory) { this.primaryCategory = primaryCategory; }
         public String getSecondaryCategory() { return secondaryCategory; }

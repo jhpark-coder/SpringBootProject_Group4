@@ -76,7 +76,6 @@ public class KeywordRecommendService {
                         dto.setName(product.getName());
                         dto.setSellerName(product.getSeller() != null ? product.getSeller().getName() : null);
                         dto.setImageUrl(product.getImageUrl());
-                        dto.setDescription(product.getDescription());
                         dto.setPrimaryCategory(product.getPrimaryCategory());
                         dto.setSecondaryCategory(product.getSecondaryCategory());
                         
@@ -112,9 +111,8 @@ public class KeywordRecommendService {
                             String lower = keyword.toLowerCase().trim();
                             
                             if (containsIgnoreCase(product.getName(), lower)) score += 100;
-                            if (containsIgnoreCase(product.getDescription(), lower)) score += 100;
+                            if (containsIgnoreCase(product.getPlainTextContent(), lower)) score += 150;  // plainText 검색 점수 더 높게
                             if (containsIgnoreCase(product.getWorkDescription(), lower)) score += 100;
-                            if (containsIgnoreCase(product.getTiptapJson(), lower)) score += 100;
                             if (tagNames.stream().anyMatch(tag -> containsIgnoreCase(tag, lower))) score += 100;
                             if (product.getSeller() != null && containsIgnoreCase(product.getSeller().getName(), lower)) score += 100;
                             if (containsIgnoreCase(product.getSecondaryCategory(), lower)) score += 50;

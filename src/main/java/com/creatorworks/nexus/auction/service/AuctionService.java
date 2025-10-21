@@ -68,9 +68,9 @@ public class AuctionService {
                 .startBidPrice(request.getStartBidPrice())
                 .buyNowPrice(request.getBuyNowPrice())
                 .auctionEndTime(request.getAuctionEndTime())
-                .description(request.getDescription())
                 .workDescription(request.getWorkDescription())
                 .tiptapJson(request.getTiptapJson())
+                .plainTextContent(null)  // 일단 null로 설정, 나중에 업데이트
                 .imageUrl(request.getImageUrl())
                 .primaryCategory(englishPrimaryCategory)
                 .secondaryCategory(englishSecondaryCategory)
@@ -100,8 +100,8 @@ public class AuctionService {
         auction.setStartBidPrice(request.getStartBidPrice());
         auction.setBuyNowPrice(request.getBuyNowPrice());
         auction.setAuctionEndTime(request.getAuctionEndTime());
-        auction.setDescription(request.getDescription());
         auction.setTiptapJson(request.getTiptapJson());
+        auction.setPlainTextContent(null);  // 일단 null로 설정, 나중에 업데이트
         auction.setImageUrl(request.getImageUrl());
         auction.setWorkDescription(request.getWorkDescription());
         auction.setPrimaryCategory(englishPrimaryCategory);

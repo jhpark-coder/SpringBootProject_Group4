@@ -40,11 +40,11 @@ public class Auction extends BaseEntity {
     private String imageUrl; // 대표이미지 (Base64 이미지 데이터 지원)
     private String primaryCategory; // 1차 카테고리
     private String secondaryCategory; // 2차 카테고리
-    @Column(columnDefinition = "TEXT")
-    private String description; // 프로젝트 내용 (tiptapJson, htmlBackup 등)
     @Lob
     @Column(columnDefinition = "TEXT")
     private String tiptapJson;
+    @Column(columnDefinition = "TEXT")
+    private String plainTextContent; // 검색용 순수 텍스트 (HTML 태그 제거)
     @Column(columnDefinition = "TEXT")
     private String workDescription; // 작품 설명
     private String backgroundColor; // 스타일
@@ -88,17 +88,17 @@ public class Auction extends BaseEntity {
     private List<AuctionItemTag> itemTags = new ArrayList<>();
 
     @Builder
-    public Auction(Member seller, String name, Long startBidPrice, Long buyNowPrice, String description,
-                   String workDescription, String tiptapJson, String imageUrl, String primaryCategory,
+    public Auction(Member seller, String name, Long startBidPrice, Long buyNowPrice,
+                   String workDescription, String tiptapJson, String plainTextContent, String imageUrl, String primaryCategory,
                    String secondaryCategory, LocalDateTime auctionEndTime, String backgroundColor, String fontFamily) {
         this.seller = seller;
         this.name = name;
         this.startBidPrice = startBidPrice;
         this.buyNowPrice = buyNowPrice;
         this.currentPrice = startBidPrice;
-        this.description = description;
         this.workDescription = workDescription;
         this.tiptapJson = tiptapJson;
+        this.plainTextContent = plainTextContent;
         this.imageUrl = imageUrl;
         this.primaryCategory = primaryCategory;
         this.secondaryCategory = secondaryCategory;

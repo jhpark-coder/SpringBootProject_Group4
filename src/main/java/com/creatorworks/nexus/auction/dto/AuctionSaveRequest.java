@@ -17,7 +17,6 @@ import lombok.ToString;
 public class AuctionSaveRequest {
     private String name;
     private String tiptapJson;
-    private String description;
     private Long startBidPrice;
     private Long buyNowPrice;
     private LocalDateTime auctionEndTime;
